@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爆款灵感库 — 小红书运营</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --card-bg: #fff;
+    --text: #1a1a1a;
+    --text-secondary: #666;
+    --accent: #ff4757;
+    --accent-light: #fff0f0;
+    --border: #e8e8e8;
+    --tag-bg: #f0f0f0;
+    --green: #2ed573;
+    --yellow: #ffa502;
+    --red: #ff4757;
+    --blue: #3742fa;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .header .subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .stats-bar {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: var(--tag-bg);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .stat-chip .num { color: var(--accent); font-weight: 700; }
+
+  /* Search & Filter */
+  .filter-bar {
+    padding: 12px 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .filter-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .filter-btn:hover { border-color: var(--accent); }
+
+  /* Cards Container */
+  .cards {
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Card */
+  .card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .card:active { transform: scale(0.98); }
+
+  /* Cover Image */
+  .card-cover {
+    width: 100%;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    background: #f5f5f5;
+    scroll-snap-type: x mandatory;
+  }
+  .card-cover img {
+    width: 220px;
+    height: 293px;
+    object-fit: cover;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    border-radius: 0;
+  }
+  .card-cover a {
+    flex-shrink: 0;
+    display: block;
+  }
+  .card-cover-single img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    background: #f5f5f5;
+  }
+
+  .card-header {
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .card-account {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* Metrics Row */
+  .metrics {
+    display: flex;
+    padding: 10px 18px;
+    gap: 4px;
+    background: #fafafa;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .metric {
+    flex: 1;
+    min-width: 56px;
+    text-align: center;
+    padding: 4px 6px;
+  }
+  .metric .val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .metric .label {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  /* Analysis Sections */
+  .analysis {
+    padding: 14px 18px;
+  }
+  .analysis-section {
+    margin-bottom: 14px;
+  }
+  .analysis-section:last-child { margin-bottom: 0; }
+  .analysis-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .analysis-content {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Tags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 18px 14px;
+  }
+  .tag {
+    padding: 3px 10px;
+    background: var(--tag-bg);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .tag.hook { background: #fff0f0; color: var(--accent); }
+  .tag.structure { background: #f0f0ff; color: var(--blue); }
+
+  /* Takeaway */
+  .takeaway {
+    padding: 12px 18px;
+    background: var(--accent-light);
+    border-top: 1px solid #ffe0e0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .takeaway::before { content: "💡 "; }
+
+  /* Date stamp */
+  .date-stamp {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 6px 18px 12px;
+    text-align: right;
+  }
+
+  /* Empty State */
+  .empty {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--text-secondary);
+  }
+  .empty .icon { font-size: 48px; margin-bottom: 12px; }
+  .empty .msg { font-size: 15px; }
+
+  /* Responsive */
+  @media (min-width: 700px) {
+    .header { padding: 24px 40px; }
+    .filter-bar { padding: 14px 40px; }
+    .cards { padding: 20px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔥 爆款灵感库</h1>
+  <div class="subtitle">同赛道高赞帖子拆解 · 每周一三五日更新</div>
+  <div class="stats-bar" id="statsBar"></div>
+</div>
+
+<div class="filter-bar">
+  <input class="search-box" id="searchBox" type="text" placeholder="搜索标题、标签、拆解内容...">
+  <button class="filter-btn active" data-filter="all">全部</button>
+  <button class="filter-btn" data-filter="AI工具教程">AI工具教程</button>
+  <button class="filter-btn" data-filter="效率工具">效率工具</button>
+  <button class="filter-btn" data-filter="自媒体运营">自媒体运营</button>
+  <button class="filter-btn" data-filter="副业赚钱">副业赚钱</button>
+</div>
+
+<div class="cards" id="cardsContainer"></div>
+
+<script>
+/**
+ * 灵感库数据结构说明
+ * ====================
+ * 爆款拆解任务每次运行后，会在下方 CASES 数组中追加新的拆解案例。
+ * 每个案例的字段说明：
+ *
+ * {
+ *   id: number,                    // 自增编号
+ *   date: "YYYY-MM-DD",           // 拆解日期
+ *   track: "赛道分类",             // AI工具教程 / 效率工具 / 自媒体运营 / 副业赚钱
+ *   title: "原帖标题",             // 被拆解帖子的原始标题
+ *   account: "账号名 · 粉丝数",    // 原帖作者信息
+ *   url: "帖子链接(可选)",         // 原帖 URL
+ *   metrics: {                    // 数据表现
+ *     likes: number,              // 点赞数
+ *     collects: number,           // 收藏数
+ *     comments: number,           // 评论数
+ *     shares: number              // 分享数（可选）
+ *   },
+ *   analysis: {                   // 六维度拆解
+ *     titleHooks: "标题钩子分析",   // 用了什么人群词、数字、行为词、反差
+ *     coverStyle: "封面风格分析",   // 色彩、布局、文字比例、信息密度
+ *     openingHook: "开篇金句分析",  // 句式、效果
+ *     structure: "内容结构分析",    // 平行/总分/起承转合/抽丝剥茧
+ *     ending: "结尾方式分析",       // 种草/总结/引导互动/煽情
+ *     interaction: "互动设计分析"   // 怎么引导评论、收藏
+ *   },
+ *   tags: ["标签1", "标签2"],      // 关键标签（选题类型、钩子类型等）
+ *   takeaway: "一句话核心学习点"    // 这篇帖子最值得学的一件事
+ * }
+ */
+
+// ==================== 灵感库数据 ====================
+// 爆款拆解任务会在此处追加新案例（保持 CASES 数组格式）
+const CASES = [
+  // --- 示例案例（保留作为格式参考）---
+  {
+    id: 1,
+    date: "2026-04-08",
+    track: "AI工具教程",
+    title: "【示例】Claude 防封号指南：这 3 个设置 99% 的人不知道",
+    account: "AI大事件 · 示例数据",
+    url: "",
+    metrics: { likes: 342, collects: 891, comments: 67, shares: 23 },
+    analysis: {
+      titleHooks: "「99%的人不知道」制造信息差焦虑 + 「3个设置」数字具体化 + 「防封号」直击痛点",
+      coverStyle: "白底 + 红色大字标题 + 工具 logo 元素，信息层级清晰，缩略图下文字依然可读",
+      openingHook: "开篇用反问句「你是不是也遇到过账号突然被封？」引发共鸣，紧接着给出「其实只要改3个设置就能避免」的承诺",
+      structure: "总分结构：开篇抛出问题 → 逐一讲解3个设置（每个设置配截图） → 总结回顾",
+      ending: "收藏引导式：「建议先收藏，用到的时候翻出来照着做」+ 评论引导「你还遇到过什么问题？」",
+      interaction: "评论区置顶自己的补充说明，回复每条评论形成对话感，引导用户分享自己的经验"
+    },
+    tags: ["痛点型选题", "数字钩子", "白底大字封面", "总分结构", "收藏引导"],
+    takeaway: "「防封号」这类刚需痛点 + 具体数字承诺（3个设置）的组合，天然适合高收藏"
+  },
+  // --- 2026-04-08 爆款拆解 #1 ---
+  {
+    id: 2,
+    date: "2026-04-08",
+    track: "AI工具教程",
+    title: "2026用上这50个Skills，你就跑赢了90%的人",
+    account: "跟着阿亮学AI",
+    url: "https://www.xiaohongshu.com/explore/69965d4c000000000b013b86",
+    coverImages: [
+      "https://sns-webpic-qc.xhscdn.com/202604081456/0de5e6f8a1550dd1ba923ed290452ec0/spectrum/1040g0k031sqbhmqv56005ns4d5fg934d9n4gtp8!nd_dft_wlteh_webp_3",
+      "https://sns-webpic-qc.xhscdn.com/202604081456/e93f8e42184923b900b67e142deae488/spectrum/1040g34o31soh2i5ql6805ns4d5fg934daptv7mg!nd_dft_wlteh_webp_3"
+    ],
+    metrics: { likes: 12000, collects: 24000, comments: 227, shares: 3675 },
+    analysis: {
+      titleHooks: "「50个」大数字制造信息量承诺感，「90%的人」制造FOMO焦虑——暗示不看就落后，「跑赢」用竞争性动词激发行动欲。标题没有用问号或感叹号，而是用陈述句给出确定性承诺，降低用户决策成本",
+      coverStyle: "信息密集型合集封面，大量工具icon/截图拼贴，配合醒目的数字标题。这类「资源合集感」封面天然引发收藏欲——用户看到封面就觉得这是一个值得存下来的资源包",
+      openingHook: "开篇直接点题Skills是什么、为什么重要，用「效率提升N倍」的具体案例建立可信度，让用户快速理解这个合集的价值",
+      structure: "经典合集型平行结构：按功能分类列出50个Skills（写作类/搜索类/自动化类等），每个配一句话简介+使用场景。信息密度极高但分类清晰，用户可以按需跳读",
+      ending: "收藏引导式：合集内容天然适合「先收藏后看」。结尾强调「建议收藏慢慢试」+引导评论区分享自己在用的Skills",
+      interaction: "评论区成为二次内容场——用户自发补充推荐自己发现的Skills，形成UGC互动。作者选择性回复并置顶精华补充，延长帖子生命周期"
+    },
+    tags: ["合集型选题", "大数字钩子", "FOMO焦虑", "平行结构", "高收藏", "Skills生态"],
+    takeaway: "「大数字合集+FOMO话术」是小红书收藏率最高的内容公式之一。50个Skills看似门槛高，但用户收藏的不是内容本身，而是「以后可能用到」的安全感"
+  },
+  // --- 2026-04-08 爆款拆解 #2 ---
+  {
+    id: 3,
+    date: "2026-04-08",
+    track: "效率工具",
+    title: "知识复利｜随手搭建个人知识库，100% 复利",
+    account: "龙马Ryoma",
+    url: "https://www.xiaohongshu.com/explore/69afd535000000001503056a",
+    coverImages: [
+      "https://sns-webpic-qc.xhscdn.com/202604081454/a3999c4939108cb7f8efc42167949dff/1040g00831thas2e25k6g5pqd72fndmgdnic3bao!nd_dft_wlteh_webp_3"
+    ],
+    metrics: { likes: 4391, collects: 7532, comments: 96, shares: 1346 },
+    analysis: {
+      titleHooks: "「知识复利」是一个概念型钩子——把抽象的学习行为包装成金融概念（复利），暗示知识能像钱一样增值。「100%复利」用数字强化承诺。「随手搭建」降低门槛感，暗示操作简单",
+      coverStyle: "清爽知识管理风格，可能使用思维导图/知识图谱的视觉元素，配合「知识复利」的概念关键词。封面传达的核心信息是：这是一套系统方法，不是零散技巧",
+      openingHook: "大概率用对比句式开篇：「你收藏了1000篇文章，但用到的不超过10篇」——戳中知识焦虑痛点，然后引出「知识库」作为解决方案",
+      structure: "总分结构偏「方法论型」：先讲为什么需要知识库（痛点）→ 用什么工具搭建 → 怎么分类整理 → 怎么让知识「复利」（复用场景）。比纯工具推荐多了一层方法论价值",
+      ending: "种草+收藏引导：结尾展示自己用知识库产出的实际成果（比如自动化工作流、内容创作效率提升），让用户看到终态价值",
+      interaction: "评论区围绕「你用什么工具管理知识」展开讨论，自然形成工具对比的UGC内容。作者可以在评论区补充不同工具的对比"
+    },
+    tags: ["概念型选题", "方法论内容", "知识管理", "痛点对比", "高收藏", "总分结构"],
+    takeaway: "把「工具推荐」包装成「方法论/概念」能大幅提升内容层次感——用户收藏的不只是工具，而是一套思维方式。「知识复利」这个命名本身就值得学习"
+  },
+  // --- 2026-04-08 爆款拆解 #3 ---
+  {
+    id: 4,
+    date: "2026-04-08",
+    track: "AI工具教程",
+    title: "盘一下最近在用的AI工具",
+    account: "废话老洪",
+    url: "https://www.xiaohongshu.com/explore/69cc675c000000001a024dc9",
+    coverImages: [
+      "https://sns-webpic-qc.xhscdn.com/202604081455/aa1fb042d8f000182aa81f04caff2a54/note_pre_post_uhdr/1040g3r831ud9regnio6g5o35u4n090qtur9jdo8!nd_dft_wlteh_webp_3"
+    ],
+    metrics: { likes: 825, collects: 838, comments: 35, shares: 90 },
+    analysis: {
+      titleHooks: "「盘一下」是典型的个人分享体口语，极其轻松随意，降低用户的阅读压力。没有数字、没有反差、没有焦虑——纯粹靠「真实感」和「亲近感」吸引点击。这种低姿态标题反而在AI工具这个已经内卷的赛道中形成差异化",
+      coverStyle: "大概率是个人风格封面——手写感/聊天感的文字排版，可能带有工具截图拼贴但整体偏轻松随意风格，不像合集那么正式。关键是：看起来像朋友分享，不像营销号推荐",
+      openingHook: "口语化开篇，像跟朋友聊天：「最近试了一堆AI工具，有几个真的离不开了」。不用数据不用反问，纯靠真实体验感拉近距离",
+      structure: "松散的平行结构：逐个介绍在用的AI工具，每个工具配使用场景和个人感受。结构不追求严谨，追求真实——「这个工具我主要用来XX，体验是XX」，像朋友间的安利",
+      ending: "互动引导式：「你们最近有发现什么好用的吗？评论区交流一下」——把结尾变成开放式讨论邀请",
+      interaction: "评论区互动率高于同量级帖子——因为标题和内容的「朋友分享」调性降低了评论门槛，用户更愿意回复自己在用什么"
+    },
+    tags: ["个人分享体", "口语化标题", "轻松调性", "平行结构", "互动引导", "真实感"],
+    takeaway: "在AI工具推荐赛道已经充斥着「10个必备」「99%不知道」的今天，反其道用「盘一下」这种朋友聊天式的低姿态标题，反而能形成差异化——真实感是最稀缺的钩子"
+  },
+  // --- 2026-04-08 爆款拆解 #4 ---
+  {
+    id: 5,
+    date: "2026-04-08",
+    track: "AI工具教程",
+    title: "如何让AI「抄」参考图？【附指令词】",
+    account: "珍珠奶茶",
+    url: "https://www.xiaohongshu.com/explore/695e064c000000001a033927",
+    coverImages: [
+      "https://sns-webpic-qc.xhscdn.com/202604081453/c6507f5f1a92be9f1721aeb3034fa649/notes_pre_post/1040g3k031r1gb01c0a0049hepiq0g8opkv9de78!nd_dft_wlteh_webp_3",
+      "https://sns-webpic-qc.xhscdn.com/202604081453/5f22fb1ff0490bf47cf0a699c024c996/notes_pre_post/1040g3k031r1gb01c0a0g49hepiq0g8op38igiko!nd_dft_wlteh_webp_3",
+      "https://sns-webpic-qc.xhscdn.com/202604081453/cb0cb323b5b9d865c588f2e13c685c86/notes_pre_post/1040g3k031r1gb01c0a1049hepiq0g8op2e2m07o!nd_dft_wlteh_webp_3"
+    ],
+    metrics: { likes: 2258, collects: 2787, comments: 27, shares: 385 },
+    analysis: {
+      titleHooks: "「抄」字加了书名号/引号，制造了合法感+争议感——用户好奇的是「AI怎么抄」，而引号暗示这不是真的抄而是合理学习。「参考图」精准锁定设计/创作人群。「附指令词」是强收藏信号——告诉用户这里有可直接复制使用的模板",
+      coverStyle: "左右对比型封面：左边放参考图，右边放AI生成的结果图，视觉冲击力强。用户一眼就能看到效果差距（或相似度），产生「我也想试试」的冲动",
+      openingHook: "大概率用效果展示开篇：先放几组「参考图vs AI生成图」的对比，让用户直观看到效果，建立信任后再教方法",
+      structure: "典型教程结构：效果展示 → 工具介绍 → 核心指令词（prompt）逐句拆解 → 参数调整技巧 → 常见问题。指令词部分是全文核心，用代码块或高亮格式方便用户复制",
+      ending: "资源引导式：「指令词已经整理好了，直接复制就能用」+ 可能引导关注获取更多模板。收藏率极高因为用户需要存prompt模板",
+      interaction: "评论区充满用户晒自己用指令词生成的结果，形成「作业展示」式的UGC。作者可以点评并给出优化建议，延长互动"
+    },
+    tags: ["教程型选题", "prompt模板", "对比展示", "争议钩子", "高收藏", "AI生图"],
+    takeaway: "「附指令词/附模板/附prompt」是AI教程类内容的收藏密码——用户收藏的核心动机不是学会方法，而是保存一个「随时能用的工具」。标题里直接写明有模板，收藏率翻倍"
+  }
+];
+// ==================== 数据结束 ====================
+
+// Render functions
+function formatNum(n) {
+  if (n >= 10000) return (n / 10000).toFixed(1) + 'w';
+  if (n >= 1000) return (n / 1000).toFixed(1) + 'k';
+  return String(n);
+}
+
+function renderStats() {
+  const bar = document.getElementById('statsBar');
+  const total = CASES.length;
+  const tracks = {};
+  CASES.forEach(c => { tracks[c.track] = (tracks[c.track] || 0) + 1; });
+  let html = `<span class="stat-chip">共 <span class="num">${total}</span> 个案例</span>`;
+  Object.entries(tracks).forEach(([t, n]) => {
+    html += `<span class="stat-chip">${t} <span class="num">${n}</span></span>`;
+  });
+  const dates = CASES.map(c => c.date).sort();
+  if (dates.length > 0) {
+    html += `<span class="stat-chip">最近更新 <span class="num">${dates[dates.length - 1]}</span></span>`;
+  }
+  bar.innerHTML = html;
+}
+
+function renderCard(c) {
+  const m = c.metrics;
+  const coverHtml = c.coverImages && c.coverImages.length > 0 ? `
+      <div class="card-cover${c.coverImages.length === 1 ? ' card-cover-single' : ''}">
+        ${c.coverImages.map(img => c.url
+          ? '<a href="'+c.url+'" target="_blank" rel="noopener"><img src="'+img+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'"></a>'
+          : '<img src="'+img+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display=\'none\'">'
+        ).join('')}
+      </div>` : '';
+  return `
+    <div class="card" data-track="${c.track}">
+      ${coverHtml}
+      <div class="card-header">
+        <div class="card-track">📌 ${c.track}</div>
+        <div class="card-title">${c.url ? '<a href="'+c.url+'" target="_blank" style="color:inherit;text-decoration:none">' + c.title + '</a>' : c.title}</div>
+        <div class="card-account">${c.account}${c.url ? ' · <a href="'+c.url+'" target="_blank" style="color:var(--accent)">查看原帖</a>' : ''}</div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="val">${formatNum(m.likes)}</div><div class="label">点赞</div></div>
+        <div class="metric"><div class="val">${formatNum(m.collects)}</div><div class="label">收藏</div></div>
+        <div class="metric"><div class="val">${formatNum(m.comments)}</div><div class="label">评论</div></div>
+        ${m.shares ? '<div class="metric"><div class="val">'+formatNum(m.shares)+'</div><div class="label">分享</div></div>' : ''}
+      </div>
+      <div class="analysis">
+        <div class="analysis-section">
+          <div class="analysis-label">🏷️ 标题钩子</div>
+          <div class="analysis-content">${c.analysis.titleHooks}</div>
+        </div>
+        <div class="analysis-section">
+          <div class="analysis-label">🎨 封面风格</div>
+          <div class="analysis-content">${c.analysis.coverStyle}</div>
+        </div>
+        <div class="analysis-section">
+          <div class="analysis-label">✍️ 开篇金句</div>
+          <div class="analysis-content">${c.analysis.openingHook}</div>
+        </div>
+        <div class="analysis-section">
+          <div class="analysis-label">📐 内容结构</div>
+          <div class="analysis-content">${c.analysis.structure}</div>
+        </div>
+        <div class="analysis-section">
+          <div class="analysis-label">🔚 结尾方式</div>
+          <div class="analysis-content">${c.analysis.ending}</div>
+        </div>
+        <div class="analysis-section">
+          <div class="analysis-label">💬 互动设计</div>
+          <div class="analysis-content">${c.analysis.interaction}</div>
+        </div>
+      </div>
+      <div class="tags">${c.tags.map(t => '<span class="tag">' + t + '</span>').join('')}</div>
+      <div class="takeaway">${c.takeaway}</div>
+      <div class="date-stamp">拆解于 ${c.date}</div>
+    </div>
+  `;
+}
+
+function renderAll(filter, keyword) {
+  const container = document.getElementById('cardsContainer');
+  let filtered = CASES;
+  if (filter && filter !== 'all') {
+    filtered = filtered.filter(c => c.track === filter);
+  }
+  if (keyword) {
+    const kw = keyword.toLowerCase();
+    filtered = filtered.filter(c => {
+      const searchable = [c.title, c.account, c.takeaway, ...c.tags,
+        ...Object.values(c.analysis)].join(' ').toLowerCase();
+      return searchable.includes(kw);
+    });
+  }
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty"><div class="icon">🔍</div><div class="msg">没有找到匹配的案例</div></div>';
+    return;
+  }
+  // Sort by date desc, then by id desc
+  filtered.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+  container.innerHTML = filtered.map(renderCard).join('');
+}
+
+// Event listeners
+let currentFilter = 'all';
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderAll(currentFilter, document.getElementById('searchBox').value);
+  });
+});
+
+document.getElementById('searchBox').addEventListener('input', (e) => {
+  renderAll(currentFilter, e.target.value);
+});
+
+// Initial render
+renderStats();
+renderAll('all', '');
+</script>
+</body>
+</html>
